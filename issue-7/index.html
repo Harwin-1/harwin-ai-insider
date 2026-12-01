@@ -1437,7 +1437,7 @@ async function submitPoll(btn, n) {
   pollSent = true;
   const confirmEl = document.getElementById('qotm-confirm');
   confirmEl.textContent = 'Saving…';
-  const payload = { issue: ISSUE_NUMBER, type: 'poll', question: 'Which of this issue\'s six tips will you try?', answer: n, answerLabel: btn.textContent.trim(), userAgent: navigator.userAgent };
+  const payload = { issue: ISSUE_NUMBER, type: 'poll', question: 'Which of this issue\'s six tips will you try?', answer: n, answerLabel: btn.textContent.trim(), rating: '', label: 'POLL: ' + btn.textContent.trim(), userAgent: navigator.userAgent };
   try {
     if (POWER_AUTOMATE_URL && POWER_AUTOMATE_URL.length > 0) {
       await fetch(POWER_AUTOMATE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });

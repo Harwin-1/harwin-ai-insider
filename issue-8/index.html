@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harwin AI Insider — Issue #8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --dark-blue: #0F2B4C;
+    --teal: #00A5B5;
+    --teal-light: #00C4D6;
+    --teal-bg: #E6F7F8;
+    --teal-glow: rgba(0,165,181,0.15);
+    --orange: #E87722;
+    --orange-light: #FFF3E8;
+    --amber: #F5B014;
+    --amber-light: #FFF8E1;
+    --grey-bg: #F4F6F8;
+    --white: #FFFFFF;
+    --body-text: #2D3748;
+    --muted: #6B7280;
+    --border: #E2E8F0;
+    --card-shadow: 0 1px 3px rgba(10,22,40,0.06), 0 4px 12px rgba(10,22,40,0.04);
+    --card-hover: 0 4px 16px rgba(10,22,40,0.1), 0 8px 24px rgba(10,22,40,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--grey-bg);
+    color: var(--body-text);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === HERO === */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--dark-blue) 60%, #123a5c 100%);
+    padding: 56px 24px 48px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -40px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(232,119,34,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .hero-tagline {
+    font-size: 16px;
+    color: var(--teal-light);
+    font-style: italic;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero-meta {
+    font-size: 13px;
+    color: #7A8FA6;
+    position: relative;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* === STICKY TOC === */
+  .toc-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    border-bottom: 2px solid var(--teal);
+    box-shadow: 0 2px 12px rgba(10,22,40,0.2);
+  }
+  .toc-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    margin-right: 8px;
+  }
+  .toc-link {
+    font-size: 12px;
+    font-weight: 500;
+    color: #8899AA;
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+  }
+  .toc-link:hover {
+    color: var(--white);
+    background: rgba(0,165,181,0.12);
+    border-color: rgba(0,165,181,0.25);
+  }
+
+  /* === SECTIONS === */
+  .section { margin: 24px auto; }
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+  }
+  .card:hover { box-shadow: var(--card-hover); }
+  .card-body { padding: 28px 32px; }
+
+  .section-header {
+    background: var(--dark-blue);
+    padding: 16px 32px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .welcome-text { font-size: 15px; line-height: 1.7; }
+  .welcome-text strong { color: var(--dark-blue); } .welcome-banner-inline { background: var(--dark-blue); margin: -28px -32px 20px -32px; padding: 16px 32px; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; border-radius: 12px 12px 0 0; } .welcome-banner-emoji { font-size: 17px; } .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; } @media (max-width: 600px) { .tips-grid { grid-template-columns: 1fr; } } .tip-card { background: var(--teal-bg); border-left: 4px solid var(--teal); border-radius: 8px; padding: 16px 18px; position: relative; min-height: 70px; } .tip-num { position: absolute; top: 8px; right: 14px; font-family: 'Outfit', sans-serif; font-size: 36px; font-weight: 800; color: var(--teal); opacity: 0.22; line-height: 1; } .tip-title { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; color: var(--dark-blue); margin-bottom: 6px; padding-right: 38px; line-height: 1.3; } .tip-body { font-size: 13.5px; line-height: 1.55; color: var(--body-text); }
+
+  /* === SPOTLIGHT === */
+  .spotlight-banner {
+    background: linear-gradient(135deg, var(--orange) 0%, #F59542 100%);
+    padding: 18px 32px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .spotlight-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--dark-blue);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .spotlight-intro {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--body-text);
+    margin-bottom: 20px;
+  }
+  .spotlight-intro strong { color: var(--dark-blue); }
+
+  .platform-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 600px) {
+    .platform-row { grid-template-columns: 1fr; }
+  }
+  .platform-pill {
+    background: linear-gradient(135deg, #F8FDFD 0%, #E6F7F8 100%);
+    border: 1px solid rgba(0,165,181,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .platform-pill.cowork {
+    background: linear-gradient(135deg, #FFF8F0 0%, #FFEFD9 100%);
+    border-color: rgba(232,119,34,0.25);
+  }
+  .platform-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 4px;
+  }
+  .platform-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* === DEPARTMENT AGENT CARDS === */
+  .agent-card {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .agent-header {
+    background: linear-gradient(135deg, var(--dark-blue) 0%, #1a3d6b 100%);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s ease;
+  }
+  .agent-header:hover {
+    background: linear-gradient(135deg, #133357 0%, #20467e 100%);
+  }
+  .agent-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 200px;
+  }
+  .agent-toggle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0,196,214,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+  .agent-toggle svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--teal-light);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s ease;
+  }
+  .agent-header.open .agent-toggle {
+    background: rgba(0,196,214,0.3);
+  }
+  .agent-header.open .agent-toggle svg {
+    transform: rotate(180deg);
+  }
+  .agent-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .agent-content.open {
+    max-height: 3000px;
+  }
+  .agent-dept {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .agent-tool-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,196,214,0.15);
+    color: var(--teal-light);
+    border: 1px solid rgba(0,196,214,0.3);
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .agent-tool-badge.orange {
+    background: rgba(232,119,34,0.15);
+    color: #FFB87A;
+    border-color: rgba(232,119,34,0.4);
+  }
+  .agent-body {
+    padding: 22px 28px;
+  }
+  .agent-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--dark-blue);
+    margin-bottom: 4px;
+  }
+  .agent-tagline {
+    font-size: 14px;
+    color: var(--orange);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .agent-section-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin: 14px 0 8px;
+  }
+  .agent-what {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--body-text);
+  }
+  .agent-what strong { color: var(--dark-blue); }
+  .agent-steps {
+    list-style: none;
+    counter-reset: step-counter;
+    padding: 0;
+    margin: 6px 0;
+  }
+  .agent-steps li {
+    counter-increment: step-counter;
+    padding: 8px 0 8px 36px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .agent-steps li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 24px;
+    height: 24px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .prompt-block-wrapper { position: relative; margin-top: 10px; }
+  .prompt-block {
+    background: var(--teal-bg);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    padding-right: 52px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--dark-blue);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: var(--white);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 2;
+  }
+  .copy-btn:hover {
+    background: var(--teal);
+    box-shadow: 0 2px 8px rgba(0,165,181,0.3);
+  }
+  .copy-btn:hover svg { stroke: var(--white); }
+  .copy-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.2s ease;
+  }
+
+  .time-saved {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange-light);
+    color: var(--orange);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 14px;
+  }
+
+  /* === WHAT'S NEW === */
+  .feature-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-item:last-child { border-bottom: none; }
+  .feature-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .feature-pill {
+    display: inline-block;
+    background: var(--teal-bg);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+  }
+  .feature-pill.new {
+    background: var(--orange-light);
+    color: var(--orange);
+  }
+  .feature-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--body-text);
+  }
+  .feature-desc strong { color: var(--dark-blue); }
+  .feature-howto {
+    background: var(--grey-bg);
+    border-left: 3px solid var(--teal);
+    padding: 12px 16px;
+    margin-top: 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--body-text);
+  }
+  .feature-howto strong {
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* === COMPARISON TABLE === */
+  .comparison-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .comparison-table thead th {
+    background: var(--dark-blue);
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 14px;
+    text-align: left;
+  }
+  .comparison-table tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .comparison-table tbody tr:nth-child(even) td {
+    background: #F8FAFC;
+  }
+  .comparison-table tbody tr:last-child td { border-bottom: none; }
+  .comparison-table .tool-tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--dark-blue);
+  }
+  .comparison-table .why {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* === SECURITY === */
+  .security-callout {
+    background: linear-gradient(135deg, var(--amber-light) 0%, #FFF3D6 100%);
+    border-left: 5px solid var(--amber);
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+    margin: 24px auto;
+    max-width: 760px;
+  }
+  .security-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .security-header h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--dark-blue);
+  }
+  .security-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--body-text);
+  }
+  .security-text strong { color: var(--dark-blue); }
+  .approved-tools {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .approved-tag {
+    background: white;
+    color: var(--dark-blue);
+    border: 2px solid var(--amber);
+    border-radius: 24px;
+    padding: 8px 18px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .security-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+  .security-list li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .security-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  /* === READER SPOTLIGHT === */
+  .reader-spotlight-card {
+    border-left: 6px solid var(--teal);
+    background: #F8FDFD;
+    border-radius: 0 10px 10px 0;
+    padding: 24px 28px;
+  }
+  .reader-spotlight-card h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    color: var(--dark-blue);
+    margin-bottom: 12px;
+  }
+
+  /* === FEEDBACK === */
+  .feedback-section {
+    background: linear-gradient(135deg, var(--teal-bg) 0%, #DFF5F7 100%);
+    border-radius: 12px;
+    padding: 32px;
+    margin: 24px auto;
+    max-width: 760px;
+  }
+  .feedback-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 8px;
+  }
+  .feedback-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .star-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .star-rate-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--white);
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .star-rate-btn:hover {
+    border-color: var(--orange);
+    background: var(--orange-light);
+    transform: scale(1.05);
+  }
+  #rating-confirm {
+    font-size: 13px;
+    color: var(--teal);
+    margin: 8px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-weight: 600;
+  }
+  .feedback-divider {
+    border-top: 1px solid #C8E6E8;
+    margin: 22px 0;
+  }
+  .action-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--body-text);
+    transition: all 0.2s ease;
+    margin-bottom: 10px;
+  }
+  .action-link:hover {
+    border-color: var(--teal);
+    box-shadow: 0 2px 8px rgba(0,165,181,0.15);
+    transform: translateX(2px);
+  }
+  .action-icon { font-size: 22px; }
+  .action-text-main {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark-blue);
+  }
+  .action-text-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .action-arrow {
+    margin-left: auto;
+    color: var(--teal);
+    font-size: 18px;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    background: var(--navy);
+    padding: 36px 24px;
+    text-align: center;
+    margin-top: 32px;
+  }
+  .footer-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .footer-byline {
+    font-size: 13px;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .footer-note {
+    font-size: 12px;
+    color: #5A6A7A;
+    margin-bottom: 4px;
+  }
+  .footer-disclaimer {
+    font-size: 11px;
+    color: #4A5A6A;
+    font-style: italic;
+    margin-top: 8px;
+  }
+  .footer-cadence {
+    font-size: 13px;
+    color: var(--teal-light);
+    font-weight: 600;
+    margin-top: 14px;
+    padding: 8px 16px;
+    background: rgba(0,165,181,0.1);
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section { animation: fadeUp 0.5s ease both; }
+
+  /* === TOAST === */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--dark-blue);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(10,22,40,0.25);
+    z-index: 999;
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    border: 1px solid rgba(0,165,181,0.3);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  @media (max-width: 600px) {
+    .card-body { padding: 20px 22px; }
+    .agent-body { padding: 18px 22px; }
+    .agent-header { padding: 14px 22px; }
+    .approved-tools { flex-direction: column; }
+    .comparison-table thead th,
+    .comparison-table tbody td { padding: 10px 8px; font-size: 13px; }
+  }
+
+  /* === BITE BACK (Issue #3) === */
+  .bite-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .bite-card {
+    background: linear-gradient(135deg, #FFF4F4 0%, #FFEDED 100%);
+    border-left: 4px solid #E74C3C;
+    border-radius: 10px;
+    padding: 18px 20px;
+    position: relative;
+  }
+  .bite-num {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #E74C3C;
+    opacity: 0.25;
+  }
+  .bite-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 8px;
+    padding-right: 32px;
+  }
+  .bite-scenario {
+    font-size: 13.5px;
+    color: var(--body-text);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .bite-fix {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(231,76,60,0.25);
+  }
+  .bite-fix strong { color: #C0392B; }
+  @media (max-width: 700px) {
+    .bite-grid { grid-template-columns: 1fr; }
+  }
+
+  /* === CHATBOTS (Issue #3) === */
+  .chat-examples {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .chat-example {
+    background: var(--teal-bg);
+    border-left: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .chat-example-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 6px;
+  }
+  .chat-example-body {
+    font-size: 13.5px;
+    color: var(--body-text);
+    line-height: 1.6;
+  }
+  @media (max-width: 700px) {
+    .chat-examples { grid-template-columns: 1fr; }
+  }
+
+
+  /* === REPORT RESCUE (Issue #6) === */
+  .rr-item { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .rr-item .feature-title { margin-bottom: 10px; }
+  .rr-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .rr-cell { border-radius: 8px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; text-align: center; }
+  .rr-before { background: #FFF4F4; color: #C0392B; }
+  .rr-after { background: var(--teal-bg); color: var(--dark-blue); }
+  .rr-arrow { color: var(--teal); font-weight: 800; font-size: 18px; }
+  @media (max-width: 600px) { .rr-row { grid-template-columns: 1fr; } .rr-arrow { transform: rotate(90deg); justify-self: center; } }
+
+
+  .rpt-table td:first-child { white-space: nowrap; }
+  @media (max-width: 600px) { .rpt-table td:first-child { white-space: normal; } .rpt-table { font-size: 13px; } }
+  /* === IN 60 SECONDS (Issue #6) === */
+  .sixty { background: var(--orange-light); border-left: 4px solid var(--orange); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 0 0 18px; }
+  .sixty-label { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+  .sixty ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.6; }
+  .sixty li { margin: 4px 0; }
+
+  /* === DATA GOVERNANCE (Issue #6) === */
+  .gov-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 18px; }
+  .gov-stat { background: var(--teal-bg); border-radius: 10px; padding: 14px 10px; text-align: center; }
+  .gov-num { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 800; color: var(--dark-blue); line-height: 1.1; }
+  .gov-label { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+  @media (max-width: 600px) { .gov-stats { grid-template-columns: 1fr 1fr; } }
+
+  /* === DRAFT CHECKER: highlights placeholders; banner disappears once all are filled === */
+  .todo { background: #FFF1A8; color: #5C4A00; border-radius: 4px; padding: 0 4px; font-weight: 700; }
+  #draft-banner { display: none; position: sticky; top: 0; z-index: 200; background: #FFF1A8; color: #5C4A00;
+    font-size: 13px; font-weight: 700; text-align: center; padding: 8px 16px; }
+  #draft-banner a { color: inherit; }
+  /* === IN-PAGE COMMENT + QUESTION OF THE MONTH (Issue #7) === */
+  #comment-box { display:none; max-width:520px; margin:16px auto 0; text-align:left; }
+  #comment-box.show { display:block; animation: fadeIn .3s ease; }
+  #comment-box label { display:block; font-family:'Outfit',sans-serif; font-size:14px; font-weight:600; color:var(--dark-blue); margin-bottom:6px; }
+  #comment-box textarea { width:100%; box-sizing:border-box; min-height:64px; padding:10px 12px; border:2px solid var(--border); border-radius:10px; font-family:'DM Sans',sans-serif; font-size:14px; resize:vertical; }
+  #comment-box textarea:focus { outline:none; border-color:#00A5B5; }
+  .comment-row { display:flex; gap:10px; margin-top:10px; align-items:center; flex-wrap:wrap; }
+  .comment-row select { flex:1; min-width:160px; padding:9px 10px; border:2px solid var(--border); border-radius:10px; font-family:'DM Sans',sans-serif; font-size:13px; background:var(--white); color:var(--body-text); }
+  .comment-send { padding:10px 18px; background:#00A5B5; color:#fff; border:none; border-radius:10px; font-family:'Outfit',sans-serif; font-weight:700; font-size:14px; cursor:pointer; }
+  .comment-send:hover { background:#008A97; }
+  .comment-send:disabled { background:#9CC9CE; cursor:default; }
+  .anon-note { font-size:12px; color:var(--muted); margin-top:6px; }
+  .qotm { background:#FFF7ED; border:1px solid #FED7AA; border-radius:14px; padding:18px 20px; margin:0 auto 22px; max-width:640px; text-align:left; }
+  .qotm-label { font-family:'Outfit',sans-serif; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#C2410C; margin-bottom:6px; }
+  .qotm-q { font-family:'Outfit',sans-serif; font-size:17px; font-weight:700; color:var(--dark-blue); margin-bottom:12px; }
+  .chip-row { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { padding:8px 14px; border:2px solid var(--border); border-radius:999px; background:var(--white); font-family:'DM Sans',sans-serif; font-size:13.5px; cursor:pointer; transition:all .2s ease; color:var(--body-text); }
+  .chip:hover { border-color:#E87722; }
+  .chip.picked { border-color:#E87722; background:#FFF3E8; font-weight:700; }
+  #qotm-confirm { font-size:13.5px; color:var(--dark-blue); margin-top:10px; min-height:18px; }
+  @keyframes fadeIn { from {opacity:0; transform:translateY(4px);} to {opacity:1; transform:none;} }
+
+  /* === ISSUE #8: rehearsal builder, quiz, live poll, year timeline === */
+  .role-card { border:1px solid var(--border); border-radius:12px; padding:16px 20px 18px; margin-bottom:16px; background:#FBFCFD; }
+  .role-name { font-family:'Outfit',sans-serif; font-weight:700; font-size:17px; color:var(--dark-blue); display:flex; align-items:center; gap:10px; }
+  .role-n { display:inline-block; background:var(--teal); color:#fff; border-radius:50%; width:26px; height:26px; line-height:26px; text-align:center; font-size:13px; flex:none; }
+  .role-when { margin:6px 0 2px; font-size:14px; line-height:1.6; color:var(--body-text); }
+  .rules-list { margin:0; padding-left:20px; font-size:14.5px; line-height:1.7; }
+  .rules-list li { margin:4px 0; }
+  .builder-step { font-family:'Outfit',sans-serif; font-size:12px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--teal); margin:18px 0 8px; }
+  .builder-step:first-child { margin-top:0; }
+  .bchip { padding:8px 14px; border:2px solid var(--border); border-radius:999px; background:var(--white); font-family:'DM Sans',sans-serif; font-size:13.5px; cursor:pointer; transition:all .2s ease; color:var(--body-text); margin:0 6px 8px 0; }
+  .bchip:hover { border-color:var(--teal); }
+  .bchip.on { border-color:var(--teal); background:var(--teal-bg); font-weight:700; color:var(--dark-blue); }
+  .builder-toggle { display:flex; align-items:center; gap:8px; font-size:14px; margin-top:6px; cursor:pointer; }
+  .builder-empty { font-size:14px; color:var(--muted); font-style:italic; padding:14px 0 0; }
+  .quiz-q { border:1px solid var(--border); border-radius:12px; padding:14px 18px; margin-bottom:12px; }
+  .quiz-text { font-size:14.5px; line-height:1.6; color:var(--body-text); margin-bottom:10px; }
+  .quiz-text strong { color:var(--dark-blue); }
+  .qbtn { padding:7px 14px; border:2px solid var(--border); border-radius:999px; background:#fff; font-family:'DM Sans',sans-serif; font-size:13.5px; cursor:pointer; margin:0 6px 6px 0; }
+  .qbtn:disabled { cursor:default; opacity:.55; }
+  .qbtn.right { border-color:#1B7F4C; background:#E8F6EE; opacity:1; font-weight:700; }
+  .qbtn.wrong { border-color:#C0392B; background:#FDECEC; opacity:1; }
+  .quiz-why { font-size:13.5px; line-height:1.55; color:var(--muted); margin-top:6px; display:none; }
+  .quiz-why.show { display:block; }
+  .quiz-score { font-family:'Outfit',sans-serif; font-size:16px; font-weight:700; color:var(--dark-blue); margin-top:10px; }
+  .timeline { position:relative; margin:4px 0 0; padding-left:26px; }
+  .timeline:before { content:""; position:absolute; left:8px; top:4px; bottom:4px; width:2px; background:var(--teal-bg); }
+  .tl-item { position:relative; margin:0 0 16px; }
+  .tl-item:before { content:""; position:absolute; left:-23px; top:5px; width:12px; height:12px; border-radius:50%; background:#fff; border:3px solid var(--teal); }
+  .tl-item.now:before { border-color:var(--orange); background:var(--orange); }
+  .tl-head { font-family:'Outfit',sans-serif; font-size:15px; font-weight:700; color:var(--dark-blue); }
+  .tl-head a { color:var(--dark-blue); text-decoration:none; border-bottom:1px dotted var(--teal); }
+  .tl-date { font-size:12px; color:var(--muted); font-weight:400; margin-left:6px; }
+  .tl-lesson { font-size:14px; line-height:1.55; color:var(--body-text); margin-top:2px; }
+  .poll-results { background:#fff; border:1px solid var(--border); border-radius:14px; padding:20px 22px; }
+  .pr-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
+  .pr-q { font-family:'Outfit',sans-serif; font-size:16px; font-weight:700; color:var(--dark-blue); }
+  .pr-live { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--teal); background:var(--teal-bg); padding:4px 10px; border-radius:999px; }
+  .pr-dot { width:7px; height:7px; border-radius:50%; background:var(--teal); animation:prpulse 1.6s infinite; }
+  @keyframes prpulse { 0%{opacity:1} 50%{opacity:.25} 100%{opacity:1} }
+  .pr-row { margin:0 0 11px; }
+  .pr-label { display:flex; justify-content:space-between; font-size:14px; color:var(--body-text); margin-bottom:5px; gap:10px; }
+  .pr-label strong { color:var(--dark-blue); white-space:nowrap; }
+  .pr-track { height:12px; background:#F1F4F7; border-radius:999px; overflow:hidden; }
+  .pr-bar { height:100%; width:0; background:var(--teal); border-radius:999px; transition:width .9s cubic-bezier(.2,.8,.2,1); }
+  .pr-row.top .pr-bar { background:var(--orange); }
+  .pr-foot { font-size:12.5px; color:var(--muted); margin-top:12px; font-style:italic; }
+  .pr-msg { font-size:14px; color:var(--muted); padding:6px 0; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero"><div class="container">
+  <div class="hero-label">Monthly Newsletter</div>
+  <h1>Harwin AI Insider</h1>
+  <div class="hero-tagline">Smarter prompts. Sharper work. Every month.</div>
+  <div class="hero-meta">Issue #8 &nbsp;&bull;&nbsp; 1 December 2026</div></div>
+</div>
+
+<!-- TOC -->
+<div class="toc-wrapper">
+  <div class="toc-inner">
+    <span class="toc-label">Jump to:</span>
+    <a href="#welcome" class="toc-link">Welcome</a>
+    <a href="#argue" class="toc-link">🎭 Argue With Me</a>
+    <a href="#builder" class="toc-link">🛠️ Rehearsal Builder</a>
+    <a href="#roundup" class="toc-link">📰 The Month in AI</a>
+    <a href="#year" class="toc-link">📅 2026 in Review</a>
+    <a href="#quiz" class="toc-link">🚦 Quiz</a>
+    <a href="#tips" class="toc-link">💡 Tips</a>
+    <a href="#security" class="toc-link">🔒 Security</a>
+    <a href="../library/" class="toc-link">📚 AI Library</a>
+    <a href="../tools/" class="toc-link">🧰 AI tools</a>
+    <a href="../can-i-paste/" class="toc-link">🚦 Can I paste this?</a>
+    <a href="../issues/" class="toc-link">🗂️ All issues</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- WELCOME -->
+  <div class="section" id="welcome">
+    <div class="card">
+      <div class="card-body">
+        <div class="welcome-banner-inline"><span class="welcome-banner-emoji">🎭</span><span>Make the AI Argue With You</span></div><div class="sixty">
+          <div class="sixty-label">In 60 seconds</div>
+          <ul>
+            <li><strong>Rehearse before the real meeting.</strong> Six people the AI can play, from a budget holder to a sceptical customer, plus a <a href="#builder" style="color:#00A5B5;text-decoration:underline;">builder</a> that writes the prompt for you.</li>
+            <li><strong>Copilot Chat now has hidden limits.</strong> If it says you've hit one, switch to ChatGPT Business or Claude Team rather than waiting.</li>
+            <li><strong>2026 in review</strong>, one lesson per issue, and a <a href="#quiz" style="color:#00A5B5;text-decoration:underline;">five-question quiz</a> on the traffic-light rules.</li>
+          </ul>
+        </div><div class="welcome-text">Hi everyone, Nav here. Last month was about AI starting to act on its own. This month we use it the other way round. Most of us ask AI to <strong>agree</strong> with us: tidy this, summarise that, make it sound better. Instead, get it to <strong>argue</strong>. Have it play a budget holder, a sceptical customer or an auditor, and ask you the hard questions before the real meeting does.<br><br>It's also the last issue of 2026, so there's a quick look back at the year and a five-minute quiz on the traffic-light rules.<br><br>Hit reply with questions, prompts that worked for you, or pushback. I read every one. 💬<br><br>Missed one? Every issue so far is at <a href="../issues/" style="color:#00A5B5;text-decoration:underline;">harwin-1.github.io/harwin-ai-insider/issues</a>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARGUE -->
+  <div class="section" id="argue">
+    <div class="card">
+      <div class="section-header">🎭 Six people to rehearse with</div>
+      <div class="card-body">
+        <p style="margin:0 0 16px 0;font-size:15px;line-height:1.7;">The trick is one line: <strong>&ldquo;You are [person]. Ask me the hard questions.&rdquo;</strong> The AI stops being a helpful assistant and becomes the person across the table. You answer, it pushes back, and the weak spots in your plan show up on a Tuesday afternoon instead of in the real meeting.</p>
+        <p style="margin:0 0 20px 0;font-size:15px;line-height:1.7;">Works in ChatGPT Business, Claude Team or Copilot. Paste one of these, replace the bracketed bits, and answer as if it's real. Ten minutes, honestly spent, is usually enough.</p>
+        <div class="role-card"><div class="role-name"><span class="role-n">1</span>The budget holder</div><p class="role-when"><strong>Use it:</strong> Before you ask for money, people or a new tool.</p><div class="prompt-block-wrapper"><div class="prompt-block">You are a budget holder at a manufacturing company. I'm about to ask you to approve the proposal below. You are fair but sceptical and you look after the money. Ask me the five hardest questions you'd ask in the meeting, one at a time &mdash; wait for my answer before the next one. At the end, tell me which answer was weakest and what would have convinced you.
+
+Proposal:
+[PASTE YOUR PROPOSAL OR BULLET POINTS]</div><button class="copy-btn" onclick="copyPrompt(this)" title="Copy prompt"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div></div><div class="role-card"><div class="role-name"><span class="role-n">2</span>The decision-maker</div><p class="role-when"><strong>Use it:</strong> Before an update, a presentation or a big ask.</p><div class="prompt-block-wrapper"><div class="prompt-block">You are a busy manager who has to decide whether to back the summary below. You care about customers, results and whether this is worth doing &mdash; not the detail. Ask me the three questions you'd actually ask, including the awkward one nobody wants to answer. Then tell me, bluntly, whether you'd back it and why.
+
+Summary:
+[PASTE YOUR SUMMARY]</div><button class="copy-btn" onclick="copyPrompt(this)" title="Copy prompt"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div></div><div class="role-card"><div class="role-name"><span class="role-n">3</span>The sceptical customer</div><p class="role-when"><strong>Use it:</strong> Before a quote, a proposal or a difficult call.</p><div class="prompt-block-wrapper"><div class="prompt-block">You are a purchasing manager at a large aerospace customer who is comparing Harwin against two cheaper competitors. I'm about to send you the message below. Reply as that customer: push back on price, lead time and risk, and ask the questions that would make me uncomfortable. Stay in character until I say &ldquo;stop&rdquo;.
+
+My message:
+[PASTE YOUR DRAFT, WITH NAMES AND PRICES REPLACED]</div><button class="copy-btn" onclick="copyPrompt(this)" title="Copy prompt"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div></div><div class="role-card"><div class="role-name"><span class="role-n">4</span>The auditor</div><p class="role-when"><strong>Use it:</strong> Before a process change, a new supplier or anything touching compliance.</p><div class="prompt-block-wrapper"><div class="prompt-block">You are an external quality auditor reviewing the change described below against AS9100 expectations. Ask the questions an auditor would ask about evidence, traceability, training and sign-off. For each, tell me what document or record would satisfy you. Be thorough, not friendly.
+
+Change:
+[DESCRIBE THE CHANGE]</div><button class="copy-btn" onclick="copyPrompt(this)" title="Copy prompt"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div></div><div class="role-card"><div class="role-name"><span class="role-n">5</span>The new starter</div><p class="role-when"><strong>Use it:</strong> Before you publish a procedure, a guide or an announcement.</p><div class="prompt-block-wrapper"><div class="prompt-block">You are a new starter at Harwin in your first week, reading the text below. You don't know our jargon or our systems. Tell me every sentence you don't understand, every acronym you'd have to look up, and every step where you'd have to ask someone for help. Then rewrite the worst paragraph in plain English.
+
+Text:
+[PASTE IT]</div><button class="copy-btn" onclick="copyPrompt(this)" title="Copy prompt"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div></div><div class="role-card"><div class="role-name"><span class="role-n">6</span>The devil's advocate</div><p class="role-when"><strong>Use it:</strong> Before any decision you've already half-made.</p><div class="prompt-block-wrapper"><div class="prompt-block">I've decided to do the following. Your job is to argue I'm wrong. Give me the three strongest reasons this will fail, the one risk I'm underestimating, and what a cautious colleague would do instead. Don't be polite about it. Then &mdash; separately &mdash; tell me if, on balance, you'd still do it.
+
+Decision:
+[DESCRIBE IT]</div><button class="copy-btn" onclick="copyPrompt(this)" title="Copy prompt"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div></div>
+        <div style="background:#E6F7F8;border-left:4px solid #00A5B5;border-radius:0 8px 8px 0;padding:16px 20px;margin:6px 0 22px;font-size:14px;line-height:1.6;color:var(--body-text);"><strong>💡 Make it harder.</strong> When it's done, add: <em>&ldquo;Now be 50% tougher and ask the question you were too polite to ask.&rdquo;</em> The second round is where the real gaps appear.</div>
+        <div class="agent-section-label">Ground rules for rehearsing</div>
+        <ul class="rules-list">
+          <li><strong>It's a rehearsal, not a crystal ball.</strong> The AI doesn't know what the real person thinks. It knows what people in that role <em>usually</em> ask. Use it to find the questions you haven't prepared for.</li>
+          <li><strong>Describe the role, not the person.</strong> &ldquo;A sceptical aerospace buyer&rdquo;, never a real customer's or colleague's name.</li>
+          <li><strong>Redact the proposal too.</strong> Swap prices, margins and supplier names for placeholders like [CUSTOMER A] or [X%]. The questions will be just as hard.</li>
+          <li><strong>Answer for real.</strong> Type or dictate actual answers. If you can't answer one, that's what to fix before the meeting.</li>
+          <li><strong>Approved accounts only</strong>, even for &ldquo;just a practice run&rdquo;. And if a rehearsal found a real gap, add the prompt to the <a href="../library/" style="color:#00A5B5;text-decoration:underline;">AI Library</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUILDER -->
+  <div class="section" id="builder">
+    <div class="card">
+      <div class="section-header">🛠️ New: the rehearsal builder</div>
+      <div class="card-body">
+        <p style="margin:0 0 18px 0;font-size:15px;line-height:1.7;">Not sure how to word it? Pick who you want to rehearse with and what you're preparing. The builder writes the prompt; you copy it into your approved AI tool. Nothing you pick here is sent anywhere.</p>
+        <div class="builder-step">1 · Who should the AI play?</div>
+        <div id="b-who">
+          <button class="bchip" data-v="cfo">💷 A budget holder</button><button class="bchip" data-v="ceo">🎯 A decision-maker</button><button class="bchip" data-v="cust">🤝 A sceptical customer</button><button class="bchip" data-v="aud">📋 An auditor</button><button class="bchip" data-v="new">🆕 A new starter</button><button class="bchip" data-v="dev">😈 The devil's advocate</button>
+        </div>
+        <div class="builder-step">2 · What are you preparing?</div>
+        <div id="b-what">
+          <button class="bchip" data-v="pitch">A proposal or budget request</button><button class="bchip" data-v="quote">A quote or customer email</button><button class="bchip" data-v="change">A process or supplier change</button><button class="bchip" data-v="doc">A procedure or guide</button><button class="bchip" data-v="decision">A decision I've half-made</button><button class="bchip" data-v="paper">An update or presentation</button>
+        </div>
+        <div class="builder-step">3 · How tough?</div>
+        <label class="builder-toggle"><input type="checkbox" id="b-tough"> Make it tough: no polite questions, and a verdict at the end</label>
+        <div id="b-out"><div class="builder-empty">Pick one option in steps 1 and 2 and your prompt appears here.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUNDUP -->
+  <div class="section" id="roundup">
+    <div class="card">
+      <div class="section-header">📰 The month in AI</div>
+      <div class="card-body">
+        <p style="margin:0 0 20px 0;font-size:15px;line-height:1.7;">Three stories worth knowing about &mdash; one that affects a tool we use every day, one about security, and one about our website.</p>
+        <div class="bite-grid">
+          <div class="bite-card"><div class="bite-num">💬</div><div class="bite-title">The one that affects us: Copilot Chat now has hidden limits</div><div class="bite-scenario" style="font-style:normal;">From early November, Microsoft started applying daily usage limits to Copilot Chat for anyone using it <strong>without a paid Microsoft 365 Copilot licence</strong>. Microsoft doesn't publish the limits, they can change from day to day, and our IT team can't see or adjust them. If you hit one, Copilot tells you to try again later.<br><br><strong>What to do:</strong> if Copilot Chat stops you mid-task, don't wait. Carry on in <strong>ChatGPT Business</strong> or <strong>Claude Team</strong>. Both are approved for the same work. Long documents were better in Claude anyway.</div><div class="bite-fix"><strong>Source:</strong> <a href='https://www.computing.co.uk/news-network/2026/microsoft-limits-copilot-chat-for-non-paying-users' target='_blank' rel='noopener' style='color:#C0392B;'>Computing</a>, <a href='https://support.microsoft.com/topic/12c8d9f8-db32-4f99-8ebe-d8d85879137f' target='_blank' rel='noopener' style='color:#C0392B;'>Microsoft Support</a> (November 2026).</div></div>
+          <div class="bite-card"><div class="bite-num">🛡️</div><div class="bite-title">The security one: an AI built to find security holes</div><div class="bite-scenario" style="font-style:normal;">On 5 November OpenAI released <strong>GPT-6 Cyber</strong>, a model that finds and tests security weaknesses in software. It's only available to vetted security teams, and OpenAI rates it at its highest cyber-risk level. OpenAI says researchers used it to find 81 previously unknown serious flaws in the Firefox browser.<br><br><strong>Why it's worth knowing:</strong> last month AI found a bug in most of the web. This month it's a product. Attackers will have similar tools, so patching quickly matters more than ever, and our defence customers will keep asking how we protect their information.</div><div class="bite-fix"><strong>Source:</strong> <a href='https://openai.com/index/introducing-gpt-6-cyber/' target='_blank' rel='noopener' style='color:#C0392B;'>OpenAI</a>, <a href='https://securityweek.com/openai-says-new-gpt-6-cyber-model-hunts-flaws-without-crossing-the-line' target='_blank' rel='noopener' style='color:#C0392B;'>SecurityWeek</a> (November 2026).</div></div>
+          <div class="bite-card"><div class="bite-num">🌐</div><div class="bite-title">The website one: one switch to say &ldquo;don't train on us&rdquo;</div><div class="bite-scenario" style="font-style:normal;">On 30 October OpenAI, Google, Microsoft and Anthropic backed a single line that websites can add to tell AI companies not to use their pages to train AI. Until now each company needed its own setting. Anthropic already honours it; the others follow in the coming months and into 2027.<br><br><strong>What it means for us:</strong> it's a trade-off, not an obvious yes. Blocking keeps our content out of AI training. But in October we said customers increasingly find datasheets <em>through</em> AI. That's a decision for Marketing and IT, not something to switch on by default.</div><div class="bite-fix"><strong>Source:</strong> <a href='https://tech-insider.org/ai-training-opt-out-standard-openai-google-microsoft-anthropic-robots-txt-2026/' target='_blank' rel='noopener' style='color:#C0392B;'>Tech Insider</a>, <a href='https://gagadget.com/en/732472-google-openai-anthropic-and-microsoft-back-one-ai-opt-out/' target='_blank' rel='noopener' style='color:#C0392B;'>Gagadget</a> (October&ndash;November 2026).</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YEAR IN REVIEW -->
+  <div class="section" id="year">
+    <div class="card">
+      <div class="section-header">📅 2026 in review: eight issues, eight lessons</div>
+      <div class="card-body">
+        <p style="margin:0 0 18px 0;font-size:15px;line-height:1.7;">If you only remember one line from each issue this year, make it these.</p>
+        <div class="timeline"><div class="tl-item"><div class="tl-head">#1 &middot; Welcome to the very first issue<span class="tl-date">April 2026</span></div><div class="tl-lesson">Good prompts are specific: say who it's for, what you want, and what good looks like.</div></div><div class="tl-item"><div class="tl-head">#2 &middot; <a href="../issue-2/">From Prompts to Agents</a><span class="tl-date">May 2026</span></div><div class="tl-lesson">AI can do the work in the background, but start supervised and tell it what <em>not</em> to do.</div></div><div class="tl-item"><div class="tl-head">#3 &middot; <a href="../issue-3/">Agents Bite Back</a><span class="tl-date">June 2026</span></div><div class="tl-lesson">Approved accounts, redact before upload, and a person reviews anything that matters.</div></div><div class="tl-item"><div class="tl-head">#4 &middot; <a href="../issue-4/">Make AI Pay Its Way</a><span class="tl-date">July 2026</span></div><div class="tl-lesson">If it won't save you time, do it by hand. Time-box the prompting.</div></div><div class="tl-item"><div class="tl-head">#5 &middot; <a href="../issue-5/">The Good, the Bad, and the Human in the Loop</a><span class="tl-date">August 2026</span></div><div class="tl-lesson">AI drafts, a person decides. Say so before an AI note-taker joins the meeting.</div></div><div class="tl-item"><div class="tl-head">#6 &middot; <a href="../issue-6/">AI Is Moving to Where Our Work Already Happens</a><span class="tl-date">October 2026</span></div><div class="tl-lesson">Good data is everyone's job. Fix it at the source, not in your spreadsheet.</div></div><div class="tl-item"><div class="tl-head">#7 &middot; <a href="../issue-7/">When AI Starts Acting on Its Own</a><span class="tl-date">November 2026</span></div><div class="tl-lesson">AI that acts needs clear limits. Green, amber, red for what you paste.</div></div><div class="tl-item now"><div class="tl-head">#8 &middot; Make the AI Argue With You<span class="tl-date">December 2026</span></div><div class="tl-lesson">Don't just ask AI to agree with you. Ask it the hard questions first.</div></div></div>
+        <p style="margin:6px 0 0 0;font-size:14px;line-height:1.6;color:var(--muted);">Every prompt from the year is in the <a href="../library/" style="color:#00A5B5;text-decoration:underline;">AI Library</a>, and every issue is on the <a href="../issues/" style="color:#00A5B5;text-decoration:underline;">All issues</a> page.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section" id="quiz">
+    <div class="card">
+      <div class="section-header">🚦 Quiz: green, amber or red?</div>
+      <div class="card-body">
+        <p style="margin:0 0 16px 0;font-size:15px;line-height:1.7;">Five real-life situations, based on November's traffic-light guide. Tap your answer; you'll see why straight away. Your answers stay on your screen.</p>
+        <div id="quiz-box"><div class="quiz-q" data-ans="g"><div class="quiz-text"><strong>1.</strong> A <strong>published Harwin datasheet</strong>, pasted into Claude Team to write a three-line pitch for a distributor.</div><button class="qbtn" data-v="g">🟢 Green</button><button class="qbtn" data-v="a">🟡 Amber</button><button class="qbtn" data-v="r">🔴 Red</button><div class="quiz-why">Green. It's already public, and it's going into an approved tool.</div></div><div class="quiz-q" data-ans="a"><div class="quiz-text"><strong>2.</strong> The <strong>column headings and five example rows</strong> from a stock-levels export, pasted into ChatGPT Business to get an Excel formula.</div><button class="qbtn" data-v="g">🟢 Green</button><button class="qbtn" data-v="a">🟡 Amber</button><button class="qbtn" data-v="r">🔴 Red</button><div class="quiz-why">Amber, and done the right way: internal data, approved tool, only the minimum needed.</div></div><div class="quiz-q" data-ans="r"><div class="quiz-text"><strong>3.</strong> A <strong>customer's drawing</strong>, uploaded to Claude Team to check the tolerances.</div><button class="qbtn" data-v="g">🟢 Green</button><button class="qbtn" data-v="a">🟡 Amber</button><button class="qbtn" data-v="r">🔴 Red</button><div class="quiz-why">Red. Customer drawings and specifications stay out of every AI tool, including approved ones, unless IT has specifically approved it.</div></div><div class="quiz-q" data-ans="a"><div class="quiz-text"><strong>4.</strong> A <strong>draft email that quotes a customer's price</strong>, pasted into Copilot to make it shorter.</div><button class="qbtn" data-v="g">🟢 Green</button><button class="qbtn" data-v="a">🟡 Amber</button><button class="qbtn" data-v="r">🔴 Red</button><div class="quiz-why">Amber. Classify by what's in it: a customer price makes it amber. Fine in an approved tool, but strip anything you don't need.</div></div><div class="quiz-q" data-ans="r"><div class="quiz-text"><strong>5.</strong> A supplier delay email, names removed, pasted into <strong>your personal ChatGPT account</strong> because it's quicker.</div><button class="qbtn" data-v="g">🟢 Green</button><button class="qbtn" data-v="a">🟡 Amber</button><button class="qbtn" data-v="r">🔴 Red</button><div class="quiz-why">Red. Harwin data never goes into a personal account, however small the task. Use your Harwin account.</div></div></div>
+        <div class="quiz-score" id="quiz-score"></div>
+        <p style="margin:12px 0 0 0;font-size:14px;line-height:1.6;color:var(--muted);">Stuck on a real one? Try <a href="../can-i-paste/" style="color:#00A5B5;text-decoration:underline;">Can I paste this?</a> &mdash; two taps, same rules.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="section" id="tips">
+    <div class="card">
+      <div class="section-header">💡 Tips &amp; Tricks</div>
+      <div class="card-body">
+        <p style="margin:0 0 18px 0;font-size:15px;line-height:1.7;">Six for the month, all about getting more out of a rehearsal.</p>
+        <div class="tips-grid">
+          <div class="tip-card"><div class="tip-num">1</div><div class="tip-title">Rehearse your answer, not just your slides</div><div class="tip-body">When the AI asks a question, say your answer out loud or dictate it. Typed answers are always tidier than the ones you give in the room.</div></div>
+          <div class="tip-card"><div class="tip-num">2</div><div class="tip-title">One role at a time</div><div class="tip-body">Don't ask the AI to be &ldquo;the budget holder, the decision-maker and the customer&rdquo; at once. You'll get mush. Run them one after another and compare where they overlap: that's your real weak spot.</div></div>
+          <div class="tip-card"><div class="tip-num">3</div><div class="tip-title">Tell it when it's wrong</div><div class="tip-body">If the role-play asks something a real budget holder would never ask, say so: &ldquo;That's not realistic for a connector manufacturer, try again.&rdquo; It gets sharper every round.</div></div>
+          <div class="tip-card"><div class="tip-num">4</div><div class="tip-title">Save the question that hurt</div><div class="tip-body">When a rehearsal finds a gap, write the question down and add it to your pre-meeting checklist. Most hard questions get asked more than once.</div></div>
+          <div class="tip-card"><div class="tip-num">5</div><div class="tip-title">Hit a Copilot limit? Switch, don't wait</div><div class="tip-body">Copilot Chat's new limits are invisible and change daily. If it stops you, carry on in ChatGPT Business or Claude Team. Same rules, same approved accounts.</div></div>
+          <div class="tip-card"><div class="tip-num">6</div><div class="tip-title">Ask for the follow-up</div><div class="tip-body">When it accepts an answer too easily, add: &ldquo;What would you ask next if you didn't believe me?&rdquo; The second question is usually the one that catches people out.</div></div>
+        </div>
+        <div class="agent-section-label" style="margin-top:22px;">Try this prompt</div>
+        <div class="prompt-block-wrapper"><div class="prompt-block">I have a meeting about [TOPIC] with [WHO, DESCRIBED BY ROLE]. Before I go in, tell me the three questions I'm most likely to be asked, which one I'm least ready for, and what a strong answer would need to include. Don't write my answers for me.</div><button class="copy-btn" onclick="copyPrompt(this)" title="Copy prompt"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- SECURITY -->
+<div class="container">
+  <div class="security-callout" id="security">
+    <div class="security-header">
+      <span style="font-size:28px;">🔒</span>
+      <h3>Approved AI Tools at Harwin &mdash; and why it matters</h3>
+    </div>
+    <div class="security-body">
+      <p>A short refresher (worth repeating every month):</p>
+      <ul>
+        <li>✅ <strong>ChatGPT Business</strong> &mdash; approved for work data, with personal details redacted before upload</li>
+        <li>✅ <strong>Microsoft Copilot (in M365)</strong> &mdash; approved; lives inside your Harwin tenant boundary</li>
+        <li>✅ <strong>Claude Team</strong> &mdash; approved; ideal for long documents and document-heavy work</li>
+        <li>⚠️ <strong>Anything else (Gemini, Perplexity, local LLMs, browser-extension AIs)</strong> &mdash; check with IT first (log a ticket: <a href="mailto:itsupport@harwin.com" style="color:#00A5B5;text-decoration:underline;">itsupport@harwin.com</a>)</li>
+        <li>⚠️ <strong>AI agents and add-ins (Claude Duet, ChatGPT agent mode, third-party add-ins)</strong> &mdash; check with IT before connecting any AI to your Harwin email, calendar or files</li>
+        <li>❌ <strong>Personal Claude Pro / ChatGPT Plus / free Copilot</strong> &mdash; not approved for any Harwin data, no matter how small the task</li>
+        <li>❌ <strong>Customer drawings, customer specifications and export-controlled data</strong> &mdash; keep out of all AI tools, including approved ones, unless IT has specifically approved it</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FEEDBACK -->
+<div class="container">
+  <div class="feedback-section" id="feedback">
+    <div class="feedback-title">📬 Your Feedback Shapes This Newsletter</div>
+    <div class="feedback-sub">Two taps, no name needed. Answer the question of the month, rate the issue, and if you want to add a line, there's a box for it.</div>
+
+    <div class="qotm">
+      <div class="qotm-label">Question of the month</div>
+      <div class="qotm-q">What should the AI Insider do more of in 2027?</div>
+      <div class="chip-row">
+        <button class="chip" onclick="submitPoll(this,1)">1 · Prompts for my job</button>
+        <button class="chip" onclick="submitPoll(this,2)">2 · Real Harwin examples</button>
+        <button class="chip" onclick="submitPoll(this,3)">3 · AI news, explained</button>
+        <button class="chip" onclick="submitPoll(this,4)">4 · Rules and safety</button>
+        <button class="chip" onclick="submitPoll(this,5)">5 · Step-by-step how-tos</button>
+        <button class="chip" onclick="submitPoll(this,6)">6 · Interactive tools like this</button>
+      </div>
+      <div id="qotm-confirm"></div>
+      <div class="anon-note">One tap, anonymous. We'll share the results in January.</div>
+    </div>
+
+    <p style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;color:var(--dark-blue);margin-bottom:8px;">How useful was this issue?</p>
+    <div class="star-row">
+      <button class="star-rate-btn" onclick="submitRating(1)" title="1 — Not useful">⭐</button>
+      <button class="star-rate-btn" onclick="submitRating(2)" title="2 — Somewhat useful">⭐</button>
+      <button class="star-rate-btn" onclick="submitRating(3)" title="3 — Useful">⭐</button>
+      <button class="star-rate-btn" onclick="submitRating(4)" title="4 — Very useful">⭐</button>
+      <button class="star-rate-btn" onclick="submitRating(5)" title="5 — Loved it!">⭐</button>
+    </div>
+    <p id="rating-confirm"></p>
+
+    <div id="comment-box">
+      <label for="comment-text">One line on why? <span style="font-weight:400;color:var(--muted);">(optional)</span></label>
+      <textarea id="comment-text" maxlength="500" placeholder="Too long, too short, want more on X, loved the tips…"></textarea>
+      <div class="comment-row">
+        <select id="comment-dept" aria-label="Your department (optional)">
+          <option value="">Department (optional)</option>
+          <option>Sales &amp; Marketing</option>
+          <option>Engineering / R&amp;D</option>
+          <option>Finance / Accounts</option>
+          <option>Operations / Supply Chain</option>
+          <option>Quality / Compliance</option>
+          <option>HR / People</option>
+          <option>Customer Service</option>
+          <option>IT &amp; Data</option>
+          <option>Executive / Leadership</option>
+          <option>Other</option>
+        </select>
+        <button class="comment-send" id="comment-send" onclick="submitComment()">Send</button>
+      </div>
+      <div class="anon-note">Anonymous. No name or email is collected.</div>
+    </div>
+
+    <div class="feedback-divider"></div>
+
+    <p style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;color:var(--dark-blue);margin-bottom:14px;">Help shape the next issue:</p>
+
+    <a href="mailto:nsingh@harwin.com?subject=Report%20Rescue%20nomination&amp;body=1.%20Report%20name%3A%0A2.%20How%20long%20it%20takes%3A%0A3.%20How%20often%3A%0A4.%20Where%20the%20data%20comes%20from%3A" class="action-link">
+      <span class="action-icon">⏱️</span>
+      <div>
+        <div class="action-text-main">Nominate a time-consuming report</div>
+        <div class="action-text-sub">Repeatedly building or checking the same report? Tell Nav its name, how long it takes, how often, and where the data comes from. A short description is enough to get started.</div>
+      </div>
+      <span class="action-arrow">→</span>
+    </a>
+
+    <a href="mailto:nsingh@harwin.com?subject=Data-sharing%20question&amp;body=Type%20of%20information%20(describe%20it%2C%20don%27t%20paste%20it)%3A%0AWhat%20I%20want%20to%20do%20with%20it%3A%0AWhich%20tool%3A%0A" class="action-link">
+      <span class="action-icon">🚦</span>
+      <div>
+        <div class="action-text-main">Ask a data-sharing question</div>
+        <div class="action-text-sub">Unsure whether something is green, amber or red? Describe the type of information and what you want to do with it. Please don't include the sensitive data itself.</div>
+      </div>
+      <span class="action-arrow">→</span>
+    </a>
+
+    <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=v2Gf6nDl8UWzcU4oaYAFwhZV4gHkAJpOivNOaZnVk2tURUlMQ1RZSlBGNko4QkhVUjk4WUI0SzYxSy4u" target="_blank" rel="noopener" class="action-link">
+      <span class="action-icon">📊</span>
+      <div>
+        <div class="action-text-main">Suggest a topic for 2027</div>
+        <div class="action-text-sub">What would make AI more useful in your day-to-day work? Share a topic or question through the anonymous form.</div>
+      </div>
+      <span class="action-arrow">→</span>
+    </a>
+
+    <p style="font-size:13px;color:var(--muted);font-style:italic;margin:20px 0 0;">
+      Your questions and suggestions help make future issues more useful for colleagues across Harwin. 💬
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-title">Harwin AI Insider — Issue #8</div>
+  <div class="footer-byline">Curated by Nav &nbsp;|&nbsp; Data &amp; Analytics</div>
+  <div class="footer-note"><a href="../issues/" style="color:var(--teal);text-decoration:underline;">All issues</a> &nbsp;|&nbsp; <a href="../library/" style="color:var(--teal);text-decoration:underline;">AI Library</a> &nbsp;|&nbsp; <a href="../can-i-paste/" style="color:var(--teal);text-decoration:underline;">Can I paste this?</a> &nbsp;|&nbsp; <a href="../tools/" style="color:var(--teal);text-decoration:underline;">AI tools</a></div>
+  <div class="footer-note">Questions or prompt ideas? Just hit reply — Nav reads every one.</div>
+  <div class="footer-note">© Harwin plc 2026 &nbsp;|&nbsp; Internal use only</div>
+  <div class="footer-disclaimer">This newsletter is AI-assisted and reviewed by humans. Always verify critical information.</div>
+  <div class="footer-cadence">📅 Have a good break. See you in January for the next issue!</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Copied to clipboard!</div><script src="config.js"></script>
+
+<script>
+// === COLLAPSIBLE AGENT CARDS ===
+function toggleAgent(header) {
+  const content = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  if (isOpen) {
+    header.classList.remove('open');
+    content.classList.remove('open');
+  } else {
+    header.classList.add('open');
+    content.classList.add('open');
+  }
+}
+
+// === AUTO-OPEN AGENT WHEN JUMPING TO IT VIA TOC ===
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.toc-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const targetId = link.getAttribute('href');
+      if (!targetId || !targetId.startsWith('#')) return;
+      const target = document.querySelector(targetId);
+      if (!target) return;
+      // If the target is an agent card, open it
+      const agentHeader = target.querySelector('.agent-header');
+      const agentContent = target.querySelector('.agent-content');
+      if (agentHeader && agentContent) {
+        agentHeader.classList.add('open');
+        agentContent.classList.add('open');
+      }
+    });
+  });
+});
+
+// === FEEDBACK CONFIG ===
+const FORM_BASE_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=v2Gf6nDl8UWzcU4oaYAFwhZV4gHkAJpOivNOaZnVk2tURUlMQ1RZSlBGNko4QkhVUjk4WUI0SzYxSy4u";
+// POWER_AUTOMATE_URL is loaded from config.js
+const ISSUE_NUMBER = "Issue #8";
+
+const ratingLabels = {
+  1: "Not useful", 2: "Somewhat useful", 3: "Useful", 4: "Very useful", 5: "Loved it! 🎉"
+};
+
+let currentRating = null;
+
+async function submitRating(n) {
+  const stars = document.querySelectorAll('.star-rate-btn');
+  const confirmEl = document.getElementById('rating-confirm');
+
+  stars.forEach((s, i) => {
+    if (i < n) {
+      s.style.borderColor = '#E87722';
+      s.style.background = '#FFF3E8';
+      s.style.transform = 'scale(1.05)';
+    } else {
+      s.style.borderColor = '#E2E8F0';
+      s.style.background = '#FFFFFF';
+      s.style.transform = 'scale(1)';
+    }
+  });
+
+  currentRating = n;
+
+  try {
+    localStorage.setItem('harwin_ai_insider_rating_' + ISSUE_NUMBER, JSON.stringify({
+      rating: n, label: ratingLabels[n], timestamp: new Date().toISOString()
+    }));
+  } catch (e) {}
+
+  if (POWER_AUTOMATE_URL && POWER_AUTOMATE_URL.length > 0) {
+    confirmEl.innerHTML = '⏳ Saving your rating...';
+    confirmEl.style.opacity = '1';
+    try {
+      await fetch(POWER_AUTOMATE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          issue: ISSUE_NUMBER, rating: n, label: ratingLabels[n], userAgent: navigator.userAgent
+        })
+      });
+      confirmEl.innerHTML = '✅ Thanks! You rated this issue <strong>' + n + '/5</strong> — ' + ratingLabels[n] + '. Your rating has been saved.';
+    } catch (err) {
+      confirmEl.innerHTML = '✅ Thanks for rating <strong>' + n + '/5</strong> — ' + ratingLabels[n] + '!';
+    }
+  } else {
+    confirmEl.innerHTML = '✅ Thanks! You rated this issue <strong>' + n + '/5</strong> — ' + ratingLabels[n] + '. Your rating has been recorded.';
+    confirmEl.style.opacity = '1';
+  }
+  showToast('Rating saved: ' + n + '/5 ⭐');
+  const box = document.getElementById('comment-box');
+  if (box) { box.classList.add('show'); setTimeout(() => { const t = document.getElementById('comment-text'); if (t) t.focus(); }, 300); }
+}
+
+// === IN-PAGE COMMENT (posts to the same Power Automate flow) ===
+async function submitComment() {
+  const text = (document.getElementById('comment-text').value || '').trim();
+  const dept = document.getElementById('comment-dept').value || '';
+  const btn = document.getElementById('comment-send');
+  if (!text) { showToast('Type a line first'); return; }
+  btn.disabled = true; btn.textContent = 'Sending…';
+  const payload = { issue: ISSUE_NUMBER, type: 'comment', rating: currentRating || '', label: currentRating ? ratingLabels[currentRating] : '', comment: text, department: dept, userAgent: navigator.userAgent };
+  try {
+    if (POWER_AUTOMATE_URL && POWER_AUTOMATE_URL.length > 0) {
+      await fetch(POWER_AUTOMATE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    }
+    btn.textContent = 'Sent ✓';
+    showToast('Thanks, comment sent');
+    document.getElementById('comment-text').disabled = true;
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Send';
+    showToast('Could not send, try again');
+  }
+}
+
+// === QUESTION OF THE MONTH (one tap, anonymous) ===
+let pollSent = false;
+async function submitPoll(btn, n) {
+  if (pollSent) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('picked'));
+  btn.classList.add('picked');
+  pollSent = true;
+  const confirmEl = document.getElementById('qotm-confirm');
+  confirmEl.textContent = 'Saving…';
+  const payload = { issue: ISSUE_NUMBER, type: 'poll', question: 'What should the AI Insider do more of in 2027?', answer: n, answerLabel: btn.textContent.trim(), rating: '', label: 'POLL: ' + btn.textContent.trim(), userAgent: navigator.userAgent };
+  try {
+    if (POWER_AUTOMATE_URL && POWER_AUTOMATE_URL.length > 0) {
+      await fetch(POWER_AUTOMATE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    }
+    confirmEl.textContent = '✅ Noted. Thanks!';
+  } catch (err) {
+    confirmEl.textContent = '✅ Thanks!';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.action-link').forEach(link => {
+    link.addEventListener('click', function() {
+      if (currentRating) {
+        const baseUrl = link.getAttribute('href');
+        if (!baseUrl.includes('rating=')) {
+          link.setAttribute('href', baseUrl + (baseUrl.includes('?') ? '&' : '?') + 'rating=' + currentRating);
+        }
+      }
+    });
+  });
+});
+
+function copyPrompt(btn) {
+  const block = btn.previousElementSibling || btn.parentElement.querySelector('.prompt-block');
+  const text = block.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" style="fill:none;stroke:#00A5B5;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;"/></svg>';
+    showToast('Prompt copied!');
+    setTimeout(() => {
+      btn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" style="fill:none;stroke:#00A5B5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" style="fill:none;stroke:#00A5B5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"/></svg>';
+    }, 2000);
+  });
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+</script>
+
+<script>
+// === DRAFT CHECKER === counts remaining placeholders before publishing
+(function () {
+  var todos = document.querySelectorAll('.todo');
+  var banner = document.getElementById('draft-banner');
+  if (!todos.length || !banner) return;
+  todos.forEach(function (el, i) { if (!el.id) el.id = 'todo-' + (i + 1); });
+  banner.innerHTML = 'DRAFT: ' + todos.length + ' placeholder' + (todos.length === 1 ? '' : 's') +
+    ' left to fill in before publishing. <a href="#' + todos[0].id + '">Jump to first</a>';
+  banner.style.display = 'block';
+})();
+</script>
+
+
+<script>
+// === REHEARSAL BUILDER (Issue #8) — runs entirely in the browser, nothing is sent ===
+(function () {
+  var ROLE = {"cfo": ["a budget holder at a manufacturing company", "You are fair but sceptical, and you look after the money."], "ceo": ["a busy manager who has to decide whether to back this", "You care about customers, results and whether this is worth doing, not the detail."], "cust": ["a purchasing manager at a large aerospace customer who is comparing Harwin against two cheaper competitors", "You push back on price, lead time and risk."], "aud": ["an external quality auditor working to AS9100 expectations", "You focus on evidence, traceability, training and sign-off."], "new": ["a new starter at Harwin in your first week", "You don't know our jargon or our systems."], "dev": ["a devil's advocate", "Your job is to argue that I'm wrong."]};
+  var WHAT = {"pitch": ["a proposal or budget request", "Proposal"], "quote": ["a quote or customer email", "Draft (names and prices replaced)"], "change": ["a process or supplier change", "The change"], "doc": ["a procedure or guide", "Text"], "decision": ["a decision I've half-made", "Decision"], "paper": ["an update or presentation", "Summary"]};
+  var who = null, what = null;
+  var COPY = "<button class=\"copy-btn\" onclick=\"copyPrompt(this)\" title=\"Copy prompt\"><svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1\"/></svg></button>";
+  function pick(groupId, cb) {
+    document.querySelectorAll('#' + groupId + ' .bchip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('#' + groupId + ' .bchip').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); cb(b.dataset.v); render();
+      });
+    });
+  }
+  function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function render() {
+    var out = document.getElementById('b-out');
+    if (!who || !what) return;
+    var tough = document.getElementById('b-tough').checked;
+    var r = ROLE[who], w = WHAT[what];
+    var n = tough ? 'five' : 'three';
+    var p = 'You are ' + r[0] + '. ' + r[1] + ' I am preparing ' + w[0] + ', shown below. ' +
+      'Ask me the ' + n + ' hardest questions you would ask, one at a time, and wait for my answer before the next one. ' +
+      (tough ? 'Do not be polite and do not soften anything. ' : '') +
+      'At the end, tell me which answer was weakest and what would have convinced you' + (tough ? ', then give me a one-line verdict: would you back it or not?' : '.') +
+      ' Do not invent facts about Harwin; if you need information I have not given you, ask.\n\n' + w[1] + ':\n[PASTE IT HERE]';
+    out.innerHTML = '<div class="agent-section-label" style="margin-top:20px;">Your prompt</div>' +
+      '<div class="prompt-block-wrapper"><div class="prompt-block">' + esc(p) + '</div>' + COPY + '</div>' +
+      '<p style="font-size:13px;color:var(--muted);margin:10px 0 0;">Paste into ChatGPT Business, Claude Team or Copilot. Replace names and prices with placeholders first.</p>';
+  }
+  pick('b-who', function (v) { who = v; });
+  pick('b-what', function (v) { what = v; });
+  document.getElementById('b-tough').addEventListener('change', render);
+})();
+
+// === TRAFFIC-LIGHT QUIZ (Issue #8) — answers stay on screen, nothing is sent ===
+(function () {
+  var qs = document.querySelectorAll('#quiz-box .quiz-q'), done = 0, right = 0;
+  qs.forEach(function (q) {
+    q.querySelectorAll('.qbtn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var ans = q.dataset.ans;
+        q.querySelectorAll('.qbtn').forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.v === ans) x.classList.add('right');
+        });
+        if (b.dataset.v === ans) right++; else b.classList.add('wrong');
+        q.querySelector('.quiz-why').classList.add('show');
+        done++;
+        if (done === qs.length) {
+          var msg = right === qs.length ? 'Perfect. You could write the guide.' : right >= 3 ? 'Nice work. Worth a second look at the ones you missed.' : 'Worth a re-read of the traffic-light guide in Issue #7.';
+          document.getElementById('quiz-score').textContent = 'You scored ' + right + ' out of ' + qs.length + '. ' + msg;
+        }
+      });
+    });
+  });
+})();
+
+// === LIVE POLL RESULTS (Issue #8) — reads anonymous answers only ===
+(function () {
+  var MIN_VOTES = 5;
+  var el = document.getElementById('poll-results'); if (!el) return;
+  var options = JSON.parse(el.dataset.options);
+  var body = document.getElementById('pr-body'), foot = document.getElementById('pr-foot');
+  function msg(t) { body.innerHTML = '<div class="pr-msg">' + t + '</div>'; foot.textContent = ''; }
+  function render(answers) {
+    var counts = {}; options.forEach(function (o) { counts[o] = 0; });
+    answers.forEach(function (a) { var l = String(a || '').replace(/^POLL:\s*/, '').trim(); if (l in counts) counts[l]++; });
+    var total = options.reduce(function (s, o) { return s + counts[o]; }, 0);
+    if (total < MIN_VOTES) { msg('Results appear once ' + MIN_VOTES + ' people have answered. So far: ' + total + '.'); return; }
+    var max = Math.max.apply(null, options.map(function (o) { return counts[o]; }));
+    body.innerHTML = options.map(function (o) {
+      var pct = Math.round(counts[o] * 100 / total);
+      return '<div class="pr-row' + (counts[o] === max && max > 0 ? ' top' : '') + '"><div class="pr-label"><span>' + o + (counts[o] === max && max > 0 ? ' 🏆' : '') +
+             '</span><strong>' + pct + '% · ' + counts[o] + '</strong></div><div class="pr-track"><div class="pr-bar" data-w="' + pct + '"></div></div></div>';
+    }).join('');
+    requestAnimationFrame(function () { body.querySelectorAll('.pr-bar').forEach(function (b) { b.style.width = b.dataset.w + '%'; }); });
+    foot.textContent = total + ' answers so far · updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+  if (typeof POLL_RESULTS_URL === 'undefined' || !POLL_RESULTS_URL) { msg('Results are being counted and will appear here shortly.'); return; }
+  fetch(POLL_RESULTS_URL + (POLL_RESULTS_URL.indexOf('?') > -1 ? '&' : '?') + 'issue=' + encodeURIComponent(el.dataset.issue))
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) { render(j.answers || []); })
+    .catch(function () { msg('Results are taking a break. Try refreshing in a minute.'); });
+})();
+</script>
+</body>
+</html>

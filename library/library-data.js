@@ -39,7 +39,7 @@
 
 window.HARWIN_LIBRARY = {
 
-  updated: "1 November 2026",
+  updated: "1 December 2026",
   contact: "nsingh@harwin.com",
 
   departments: [
@@ -535,6 +535,107 @@ Keep it under 120 words. Tone: empathetic and solution-focused.`,
       prompt: `I need a [DOCUMENT TYPE] for [AUDIENCE] at an electronic connector manufacturer. Rules: do not invent figures or names. If you need something I haven't given you, write [NEEDED] in its place. Before you write anything, list the assumptions you are making in 3 to 5 bullet points, then stop and wait for me to confirm.`,
       why: "Vague instructions are where AI goes wrong (see the OpenAI agents story in Issue #7). Spelling out what it must not do, and checking its assumptions before the work is done, catches the wrong turn early.",
       source: "Issue #7, Nov 2026"
+    },
+
+    {
+      title: "Rehearse with the budget holder",
+      department: "Everyone",
+      type: "Prompt",
+      tool: "Any approved tool",
+      purpose: "Before you ask for money, people or a new tool. The AI plays the budget holder and asks you the hard questions first.",
+      prompt: `You are a budget holder at a manufacturing company. I'm about to ask you to approve the proposal below. You are fair but sceptical and you look after the money. Ask me the five hardest questions you'd ask in the meeting, one at a time — wait for my answer before the next one. At the end, tell me which answer was weakest and what would have convinced you.
+
+Proposal:
+[PASTE YOUR PROPOSAL OR BULLET POINTS]`,
+      why: "Most people ask AI to agree with them. Asking it to argue finds the weak spots before the real meeting does.",
+      note: "Describe roles, not real people. Replace customer names, prices and margins with placeholders before pasting.",
+      source: "Issue #8, Dec 2026"
+    },
+
+    {
+      title: "Rehearse with the decision-maker",
+      department: "Everyone",
+      type: "Prompt",
+      tool: "Any approved tool",
+      purpose: "Before an update, a presentation or a big ask. The AI plays the decision-maker and asks you the hard questions first.",
+      prompt: `You are a busy manager who has to decide whether to back the summary below. You care about customers, results and whether this is worth doing — not the detail. Ask me the three questions you'd actually ask, including the awkward one nobody wants to answer. Then tell me, bluntly, whether you'd back it and why.
+
+Summary:
+[PASTE YOUR SUMMARY]`,
+      why: "Most people ask AI to agree with them. Asking it to argue finds the weak spots before the real meeting does.",
+      note: "Describe roles, not real people. Replace customer names, prices and margins with placeholders before pasting.",
+      source: "Issue #8, Dec 2026"
+    },
+
+    {
+      title: "Rehearse with the sceptical customer",
+      department: "Sales & Marketing",
+      type: "Prompt",
+      tool: "Any approved tool",
+      purpose: "Before a quote, a proposal or a difficult call. The AI plays the sceptical customer and asks you the hard questions first.",
+      prompt: `You are a purchasing manager at a large aerospace customer who is comparing Harwin against two cheaper competitors. I'm about to send you the message below. Reply as that customer: push back on price, lead time and risk, and ask the questions that would make me uncomfortable. Stay in character until I say “stop”.
+
+My message:
+[PASTE YOUR DRAFT, WITH NAMES AND PRICES REPLACED]`,
+      why: "Most people ask AI to agree with them. Asking it to argue finds the weak spots before the real meeting does.",
+      note: "Describe roles, not real people. Replace customer names, prices and margins with placeholders before pasting.",
+      source: "Issue #8, Dec 2026"
+    },
+
+    {
+      title: "Rehearse with the auditor",
+      department: "Quality / Compliance",
+      type: "Prompt",
+      tool: "Any approved tool",
+      purpose: "Before a process change, a new supplier or anything touching compliance. The AI plays the auditor and asks you the hard questions first.",
+      prompt: `You are an external quality auditor reviewing the change described below against AS9100 expectations. Ask the questions an auditor would ask about evidence, traceability, training and sign-off. For each, tell me what document or record would satisfy you. Be thorough, not friendly.
+
+Change:
+[DESCRIBE THE CHANGE]`,
+      why: "Most people ask AI to agree with them. Asking it to argue finds the weak spots before the real meeting does.",
+      note: "Describe roles, not real people. Replace customer names, prices and margins with placeholders before pasting.",
+      source: "Issue #8, Dec 2026"
+    },
+
+    {
+      title: "Rehearse with the new starter",
+      department: "Everyone",
+      type: "Prompt",
+      tool: "Any approved tool",
+      purpose: "Before you publish a procedure, a guide or an announcement. The AI plays the new starter and asks you the hard questions first.",
+      prompt: `You are a new starter at Harwin in your first week, reading the text below. You don't know our jargon or our systems. Tell me every sentence you don't understand, every acronym you'd have to look up, and every step where you'd have to ask someone for help. Then rewrite the worst paragraph in plain English.
+
+Text:
+[PASTE IT]`,
+      why: "Most people ask AI to agree with them. Asking it to argue finds the weak spots before the real meeting does.",
+      note: "Describe roles, not real people. Replace customer names, prices and margins with placeholders before pasting.",
+      source: "Issue #8, Dec 2026"
+    },
+
+    {
+      title: "Rehearse with the devil's advocate",
+      department: "Everyone",
+      type: "Prompt",
+      tool: "Any approved tool",
+      purpose: "Before any decision you've already half-made. The AI plays the devil's advocate and asks you the hard questions first.",
+      prompt: `I've decided to do the following. Your job is to argue I'm wrong. Give me the three strongest reasons this will fail, the one risk I'm underestimating, and what a cautious colleague would do instead. Don't be polite about it. Then — separately — tell me if, on balance, you'd still do it.
+
+Decision:
+[DESCRIBE IT]`,
+      why: "Most people ask AI to agree with them. Asking it to argue finds the weak spots before the real meeting does.",
+      note: "Describe roles, not real people. Replace customer names, prices and margins with placeholders before pasting.",
+      source: "Issue #8, Dec 2026"
+    },
+
+    {
+      title: "What will I be asked?",
+      department: "Everyone",
+      type: "Prompt",
+      tool: "Any approved tool",
+      purpose: "Prepare for any meeting by finding the questions you're least ready for.",
+      prompt: `I have a meeting about [TOPIC] with [WHO, DESCRIBED BY ROLE]. Before I go in, tell me the three questions I'm most likely to be asked, which one I'm least ready for, and what a strong answer would need to include. Don't write my answers for me.`,
+      why: "Asking for the questions, not the answers, keeps the thinking yours.",
+      source: "Issue #8, Dec 2026"
     }
   ],
 
