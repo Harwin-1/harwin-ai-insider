@@ -148,9 +148,9 @@ const INFO = [
 
 const TOOLS = [
   {id:'chatgpt',  l:'ChatGPT Business', s:'Harwin account', kind:'approved'},
-  {id:'copilot',  l:'Microsoft Copilot in M365', s:'Inside the Harwin tenant', kind:'approved'},
+  {id:'copilot',  l:'Microsoft Copilot', s:'Including Copilot Chat in Microsoft 365', kind:'notapproved'},
   {id:'claude',   l:'Claude Team', s:'Harwin account', kind:'approved'},
-  {id:'personal', l:'A personal account', s:'ChatGPT Plus, Claude Pro, free Copilot, your own login', kind:'personal'},
+  {id:'personal', l:'A personal account', s:'ChatGPT Plus, Claude Pro, your own login', kind:'personal'},
   {id:'other',    l:'Another AI tool', s:'Gemini, Perplexity, a browser extension, a local model', kind:'other'},
   {id:'agent',    l:'An AI agent or add-in', s:'Anything that connects to your email, calendar or files', kind:'agent'}
 ];
@@ -181,12 +181,16 @@ function decide(){
   } else if(tool.kind === 'personal'){
     colour = 'red'; title = 'Red: not in a personal account';
     why = 'Personal accounts aren\'t approved for any Harwin data, however small the task. ' + (info.c === 'green' ? 'Even public information: use your Harwin account so the habit sticks.' : '');
-    dos = ['Use the same tool with your Harwin account instead (ChatGPT Business, Copilot in M365 or Claude Team).'];
+    dos = ['Use your Harwin account in ChatGPT Business or Claude Team instead.'];
+  } else if(tool.kind === 'notapproved'){
+    colour = 'red'; title = 'Red: Copilot is not an approved tool';
+    why = 'Microsoft Copilot, including Copilot Chat in Microsoft 365, is no longer approved for Harwin work. ' + (info.c === 'green' ? 'Even for public information, use an approved tool so the habit sticks.' : '');
+    dos = ['Do the same task in ChatGPT Business or Claude Team, with your Harwin account.'];
   } else if(tool.kind === 'other'){
     colour = (info.c === 'green') ? 'amber' : 'red';
     title = (info.c === 'green') ? 'Amber: check with IT first' : 'Red: not without IT approval';
     why = 'That tool isn\'t on the approved list. ' + (info.c === 'green' ? 'Public information is low risk, but the tool itself still needs a check.' : 'Harwin data only goes into approved tools.');
-    dos = ['Log a ticket with IT saying what you want to do and why.', 'In the meantime, try the same task in ChatGPT Business, Copilot or Claude Team.'];
+    dos = ['Log a ticket with IT saying what you want to do and why.', 'In the meantime, try the same task in ChatGPT Business or Claude Team.'];
     links = [[IT,'Ask IT']];
   } else if(tool.kind === 'agent'){
     colour = (info.c === 'red') ? 'red' : 'amber';

@@ -135,7 +135,7 @@
   <div class="grid" id="grid"></div>
 
   <div class="rules">
-    <b>Before you paste anything into an AI tool:</b> use your Harwin account in an approved tool (ChatGPT Business, Microsoft Copilot in M365, Claude Team). Paste only what the task needs. Customer drawings, customer specifications and export-controlled data stay out. AI drafts, a person decides. Building something that runs on its own? Loop in IT first: <a href="mailto:itsupport@harwin.com">itsupport@harwin.com</a>.
+    <b>Before you paste anything into an AI tool:</b> use your Harwin account in an approved tool (ChatGPT Business or Claude Team). Paste only what the task needs. Customer drawings, customer specifications and export-controlled data stay out. AI drafts, a person decides. Building something that runs on its own? Loop in IT first: <a href="mailto:itsupport@harwin.com">itsupport@harwin.com</a>.
   </div>
 
   <div class="cta">
@@ -320,7 +320,7 @@
   el('reset').onclick = function(){ el('q').value=''; state.q=''; state.dept=''; state.type=''; state.tool=''; render(); };
 
   var contact = LIB.contact || 'nsingh@harwin.com';
-  el('suggest').href = 'mailto:'+contact+'?subject='+encodeURIComponent('AI Library: suggested entry')+'&body='+encodeURIComponent('Prompt or use case title:\n\nDepartment:\n\nTool used (ChatGPT / Copilot / Claude):\n\nThe prompt, or what the use case does:\n\nTime saved (if known):\n');
+  el('suggest').href = 'mailto:'+contact+'?subject='+encodeURIComponent('AI Library: suggested entry')+'&body='+encodeURIComponent('Prompt or use case title:\n\nDepartment:\n\nTool used (ChatGPT / Claude):\n\nThe prompt, or what the use case does:\n\nTime saved (if known):\n');
   el('foot').textContent = 'Harwin AI Library' + (LIB.updated ? ' · Updated '+LIB.updated : '');
 
   if(location.hash==='#use-cases') state.tab='usecases';

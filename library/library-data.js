@@ -9,7 +9,7 @@
        title: "Short name of the prompt",
        department: "Sales & Marketing",        // must match one in DEPARTMENTS, or "Everyone"
        type: "Prompt",                         // always "Prompt" (agent recipes are not published here)
-       tool: "Any approved tool",              // e.g. "ChatGPT", "Claude", "Copilot", "Cowork"
+       tool: "Any approved tool",              // e.g. "ChatGPT", "Claude", "Cowork"
        purpose: "One line on what it is for.",
        prompt: `The prompt text, with [PLACEHOLDERS] in square brackets.`,
        why: "Optional: why it works.",
