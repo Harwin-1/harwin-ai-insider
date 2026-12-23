@@ -39,7 +39,7 @@
 
 window.HARWIN_LIBRARY = {
 
-  updated: "1 December 2026",
+  updated: "4 January 2027",
   contact: "nsingh@harwin.com",
 
   departments: [
@@ -636,6 +636,17 @@ Decision:
       prompt: `I have a meeting about [TOPIC] with [WHO, DESCRIBED BY ROLE]. Before I go in, tell me the three questions I'm most likely to be asked, which one I'm least ready for, and what a strong answer would need to include. Don't write my answers for me.`,
       why: "Asking for the questions, not the answers, keeps the thinking yours.",
       source: "Issue #8, Dec 2026"
+    },
+
+    {
+      title: "Three ways AI could save me time",
+      department: "Everyone",
+      type: "Prompt",
+      tool: "Any approved tool",
+      purpose: "Find the smallest useful way AI could help with a task you do every week.",
+      prompt: `Here is a task I do every week: [DESCRIBE THE TASK, NO NAMES OR PRICES]. Suggest three ways AI could save me time on it, smallest first. For each one, tell me what I would still need to check myself.`,
+      why: "Starting small, and knowing what to check, is how a habit sticks.",
+      source: "Issue #9, Jan 2027"
     }
   ],
 
