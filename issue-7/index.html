@@ -1414,7 +1414,7 @@ async function submitComment() {
   const btn = document.getElementById('comment-send');
   if (!text) { showToast('Type a line first'); return; }
   btn.disabled = true; btn.textContent = 'Sending…';
-  const payload = { issue: ISSUE_NUMBER, type: 'comment', rating: currentRating || '', label: currentRating ? ratingLabels[currentRating] : '', comment: text, department: dept, userAgent: navigator.userAgent };
+  const payload = { issue: ISSUE_NUMBER, type: 'comment', rating: '', label: 'COMMENT: ' + (dept ? '[' + dept + '] ' : '') + text, comment: text, department: dept, userAgent: navigator.userAgent };
   try {
     if (POWER_AUTOMATE_URL && POWER_AUTOMATE_URL.length > 0) {
       await fetch(POWER_AUTOMATE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
